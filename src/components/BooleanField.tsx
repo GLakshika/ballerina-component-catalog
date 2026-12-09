@@ -1,7 +1,7 @@
-import type { FieldDefinition } from "../types/FieldDefinitions";
+import type { BooleanFieldDefinition } from "../types/FieldDefinitions";
 
 interface BooleanFieldProps {
-  field: FieldDefinition;
+  field: BooleanFieldDefinition;
   value: boolean;
   onChange: (value: boolean) => void;
 }

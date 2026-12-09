@@ -1,7 +1,7 @@
-import type { FieldDefinition } from "../types/FieldDefinitions";
+import type { EnumFieldDefinition } from "../types/FieldDefinitions";
 
 interface EnumFieldProps {
-  field: FieldDefinition;
+  field: EnumFieldDefinition;
   value: string;
   onChange: (value: string) => void;
 }

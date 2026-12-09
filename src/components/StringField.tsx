@@ -1,8 +1,7 @@
-
-import type { FieldDefinition } from "../types/FieldDefinitions";
+import type { StringFieldDefinition } from "../types/FieldDefinitions";
 
 interface StringFieldProps {
-  field: FieldDefinition;
+  field: StringFieldDefinition;
   value: string;
   onChange: (value: string) => void;
 }

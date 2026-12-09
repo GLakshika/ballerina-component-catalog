@@ -1,7 +1,7 @@
-import type { FieldDefinition } from "../types/FieldDefinitions";
+import type { IntegerFieldDefinition } from "../types/FieldDefinitions";
 
 interface IntegerFieldProps {
-  field: FieldDefinition;
+  field: IntegerFieldDefinition;
   value: number;
   onChange: (value: number) => void;
 }
