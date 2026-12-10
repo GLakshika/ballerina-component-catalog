@@ -44,7 +44,7 @@ export default function EnumField({
         ))}
       </select>
       {error && (
-        <span style={{ color: "red", fontSize: "11px", marginTop: "4px", display: "block" }}>
+        <span style={{ color: "#b91c1c", fontSize: "13.5px", fontWeight: 600, marginTop: "4px", display: "block" }}>
           {error}
         </span>
       )}
