@@ -7,21 +7,30 @@ interface BaseFieldDefinition {
 export interface StringFieldDefinition extends BaseFieldDefinition {
   type: "string";
   defaultValue?: string;
+  minLength?: number;
+  maxLength?: number;
+  pattern?: string;
 }
 
 export interface IntegerFieldDefinition extends BaseFieldDefinition {
   type: "int";
   defaultValue?: number;
+  min?: number;
+  max?: number;
 }
 
 export interface FloatFieldDefinition extends BaseFieldDefinition {
   type: "float";
   defaultValue?: number;
+  min?: number;
+  max?: number;
 }
 
 export interface DecimalFieldDefinition extends BaseFieldDefinition {
   type: "decimal";
   defaultValue?: string;
+  min?: string;
+  max?: string;
 }
 
 export interface ByteFieldDefinition extends BaseFieldDefinition {

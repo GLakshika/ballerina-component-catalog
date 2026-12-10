@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { renderField } from "./catalog/componentRegistry";
+import { allComponentMetadata } from "./metadata/componentMetadata";
 import type { FieldDefinition } from "./types/FieldDefinitions";
 import "./index.css";
 
@@ -10,18 +11,24 @@ const fields: FieldDefinition[] = [
     type: "string",
     defaultValue: "GitHub Issues",
     required: true,
+    minLength: 3,
+    maxLength: 50,
   },
   {
     name: "retryCount",
     label: "Retry Count",
     type: "int",
     defaultValue: 3,
+    min: 0,
+    max: 10,
   },
   {
     name: "timeoutSeconds",
     label: "Timeout (seconds)",
     type: "float",
     defaultValue: 2.5,
+    min: 0.1,
+    max: 30,
   },
   {
     name: "price",
@@ -94,6 +101,10 @@ function App() {
   const selectedField = fields.find(
     (field) => field.name === activeField
   );
+
+  const selectedMetadata = selectedField
+    ? allComponentMetadata[selectedField.type]
+    : undefined;
 
   return (
     <div className="app-shell">
@@ -223,6 +234,22 @@ function App() {
                   <span className="detail-label">REQUIRED</span>
                   <strong>{selectedField.required ? "Yes" : "No"}</strong>
                 </div>
+                {selectedMetadata && (
+                  <>
+                    <div>
+                      <span className="detail-label">COMPONENT</span>
+                      <strong>{selectedMetadata.name}</strong>
+                    </div>
+                    <div>
+                      <span className="detail-label">CONSTRAINTS</span>
+                      <strong>{selectedMetadata.supportedConstraints.join(", ")}</strong>
+                    </div>
+                    <div>
+                      <span className="detail-label">DESCRIPTION</span>
+                      <strong>{selectedMetadata.description}</strong>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </section>

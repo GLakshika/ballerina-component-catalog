@@ -350,6 +350,7 @@ button {
 .field-wrapper select {
   display: block;
   width: 100%;
+  max-width: 400px;
   height: 41px;
   padding: 0 12px;
   border: 1px solid #dfe5ee;

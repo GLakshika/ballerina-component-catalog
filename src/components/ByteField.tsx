@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { ByteFieldDefinition } from "../types/FieldDefinitions";
+import { validateField } from "../utils/validation";
 
 interface ByteFieldProps {
   field: ByteFieldDefinition;
@@ -11,6 +13,29 @@ export default function ByteField({
   value,
   onChange,
 }: ByteFieldProps) {
+  const [error, setError] = useState<string | undefined>(undefined);
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const inputValue = event.target.value;
+
+    if (inputValue === "") {
+      return;
+    }
+
+    const numberValue = Number(inputValue);
+
+    if (
+      Number.isInteger(numberValue) &&
+      numberValue >= 0 &&
+      numberValue <= 255
+    ) {
+      onChange(numberValue);
+    }
+
+    const result = validateField(field, Number(inputValue));
+    setError(result.error);
+  }
+
   return (
     <div>
       <label htmlFor={field.name}>
@@ -26,24 +51,14 @@ export default function ByteField({
         max="255"
         value={value}
         required={field.required}
-        onChange={(event) => {
-          const inputValue = event.target.value;
-
-          if (inputValue === "") {
-            return;
-          }
-
-          const numberValue = Number(inputValue);
-
-          if (
-            Number.isInteger(numberValue) &&
-            numberValue >= 0 &&
-            numberValue <= 255
-          ) {
-            onChange(numberValue);
-          }
-        }}
+        aria-invalid={error ? "true" : undefined}
+        onChange={handleChange}
       />
+      {error && (
+        <span style={{ color: "red", fontSize: "11px", marginTop: "4px", display: "block" }}>
+          {error}
+        </span>
+      )}
     </div>
   );
 }
