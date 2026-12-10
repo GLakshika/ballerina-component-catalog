@@ -14,6 +14,21 @@ export interface IntegerFieldDefinition extends BaseFieldDefinition {
   defaultValue?: number;
 }
 
+export interface FloatFieldDefinition extends BaseFieldDefinition {
+  type: "float";
+  defaultValue?: number;
+}
+
+export interface DecimalFieldDefinition extends BaseFieldDefinition {
+  type: "decimal";
+  defaultValue?: string;
+}
+
+export interface ByteFieldDefinition extends BaseFieldDefinition {
+  type: "byte";
+  defaultValue?: number;
+}
+
 export interface BooleanFieldDefinition extends BaseFieldDefinition {
   type: "boolean";
   defaultValue?: boolean;
@@ -28,6 +43,9 @@ export interface EnumFieldDefinition extends BaseFieldDefinition {
 export type FieldDefinition =
   | StringFieldDefinition
   | IntegerFieldDefinition
+  | FloatFieldDefinition
+  | DecimalFieldDefinition
+  | ByteFieldDefinition
   | BooleanFieldDefinition
   | EnumFieldDefinition;
 

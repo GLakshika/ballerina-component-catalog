@@ -18,6 +18,24 @@ const fields: FieldDefinition[] = [
     defaultValue: 3,
   },
   {
+    name: "timeoutSeconds",
+    label: "Timeout (seconds)",
+    type: "float",
+    defaultValue: 2.5,
+  },
+  {
+    name: "price",
+    label: "Price",
+    type: "decimal",
+    defaultValue: "19.99",
+  },
+  {
+    name: "protocolVersion",
+    label: "Protocol Version",
+    type: "byte",
+    defaultValue: 4,
+  },
+  {
     name: "authentication",
     label: "Enable Authentication",
     type: "boolean",
@@ -34,7 +52,10 @@ const fields: FieldDefinition[] = [
 
 const componentInfo = [
   { type: "string", name: "String", description: "Text input", icon: "T" },
-  { type: "int", name: "Integer", description: "Numeric input", icon: "123" },
+  { type: "int", name: "Integer", description: "Integer input", icon: "123" },
+  { type: "float", name: "Float", description: "Floating-point input", icon: "1.5" },
+  { type: "decimal", name: "Decimal", description: "Exact decimal input", icon: "0.01" },
+  { type: "byte", name: "Byte", description: "0–255 input", icon: "255" },
   { type: "boolean", name: "Boolean", description: "Checkbox", icon: "✓" },
   { type: "enum", name: "Enum", description: "Dropdown selection", icon: "▾" },
 ];
@@ -100,7 +121,7 @@ function App() {
         <aside className="sidebar">
           <div className="sidebar-heading">
             <span>COMPONENTS</span>
-            <span className="component-count">04</span>
+            <span className="component-count">07</span>
           </div>
 
           <p className="sidebar-description">
@@ -133,7 +154,7 @@ function App() {
 
           <div className="sidebar-footer">
             <span className="sidebar-footer-dot" />
-            4 components available
+            7 components available
           </div>
         </aside>
 
@@ -233,7 +254,7 @@ function App() {
             <h4>Catalog Summary</h4>
             <div className="summary-row">
               <span>Available components</span>
-              <strong>4</strong>
+              <strong>7</strong>
             </div>
             <div className="summary-row">
               <span>Configured fields</span>
@@ -241,7 +262,7 @@ function App() {
             </div>
             <div className="summary-row">
               <span>Data types</span>
-              <strong>4</strong>
+              <strong>7</strong>
             </div>
           </div>
         </aside>
