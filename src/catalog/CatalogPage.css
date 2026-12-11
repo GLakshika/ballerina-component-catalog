@@ -261,6 +261,24 @@
   display: inline-block;
 }
 
+.code-example {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  border: 1px solid #a9e5e2;
+  border-radius: 10px;
+  background: #effbfa;
+  color: #124f4d;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.code-example code {
+  font: inherit;
+}
+
 .props-list {
   display: flex;
   flex-direction: column;
@@ -348,9 +366,11 @@
 .catalog-detail input[type="text"],
 .catalog-detail input[type="number"],
 .catalog-detail input[type="decimal"],
+.catalog-detail textarea,
 .catalog-detail input:not([type]),
 .example-field input[type="text"],
 .example-field input[type="number"],
+.example-field textarea,
 .example-field input:not([type]) {
   width: 100%;
   max-width: 360px;
@@ -364,7 +384,17 @@
   transition: all 0.2s;
 }
 
+.catalog-detail textarea,
+.example-field textarea {
+  min-height: 96px;
+  padding: 10px 14px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  line-height: 1.5;
+}
+
 .catalog-detail input:focus,
+.catalog-detail textarea:focus,
 .example-field input:focus {
   outline: none;
   border-color: #20b6b0;
@@ -406,6 +436,42 @@
   border-color: #dc2626;
 }
 
+.control-component {
+  display: grid;
+  gap: 16px;
+}
+
+.control-config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.control-config-field {
+  min-width: 0;
+}
+
+.control-config-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.control-config-field input,
+.control-config-field textarea {
+  width: 100%;
+  max-width: none;
+}
+
+.control-field-hint {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
 .catalog-detail .error-text,
 .example-field .error-text {
   color: #dc2626;
@@ -434,6 +500,9 @@
   .prop-row {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  .control-config-grid {
+    grid-template-columns: 1fr;
   }
 }
 

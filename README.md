@@ -1,6 +1,6 @@
 # Ballerina Integrator Component Catalog
 
-A React and TypeScript catalog of reusable field components for Ballerina Integrator. Browse the component types, inspect their props and supported constraints, and try each component in the live example.
+A React and TypeScript catalog of Ballerina Integrator components. Browse field components by Ballerina data type, inspect their props and constraints, try the live field examples, and review Ballerina examples for control flow components.
 
 ## Components
 
@@ -12,6 +12,14 @@ A React and TypeScript catalog of reusable field components for Ballerina Integr
 - `boolean` — checkbox input.
 - `enum` — select input for a finite set of string options.
 
+## Control flow components
+
+- `If` — conditional branch.
+- `Match` — pattern based branching.
+- `While` — condition based loop.
+- `Foreach` — iteration over a collection.
+- `Return` — exit a function and optionally provide a value.
+
 ## Development
 
 ```sh
@@ -21,12 +29,16 @@ npm run dev
 
 Build the production bundle with `npm run build`. Run the component tests with `npm run test:run`.
 
+## Component implementations
+
+Each field input has its own controlled component in `src/components/` (for example, `StringField.tsx`). Control-flow nodes also have separate controlled implementations: `IfComponent.tsx`, `MatchComponent.tsx`, `WhileComponent.tsx`, `ForeachComponent.tsx`, and `ReturnComponent.tsx`. Configure a control node in the catalog to edit its expressions and statements and see the generated Ballerina snippet update live.
+
 ## Adding a component
 
-1. Define its field configuration in `src/types/FieldDefinitions.ts`.
-2. Implement the controlled field in `src/components/` and export it as a default component.
-3. Add its metadata in `src/metadata/componentMetadata.ts`.
-4. Register it in `src/catalog/componentRegistry.tsx` and add a sample field and icon in `src/catalog/CatalogPage.tsx`.
+1. For a field component, define its field configuration in `src/types/FieldDefinitions.ts`, implement it in `src/components/`, and register it in `src/catalog/componentRegistry.tsx`.
+2. For a control-flow component, define its controlled configuration in `src/types/ControlDefinitions.ts`, implement it in `src/components/`, and register it in `src/catalog/controlComponentRegistry.tsx`.
+3. Add metadata and a category in `src/metadata/componentMetadata.ts`.
+4. Add the example configuration and icon in `src/catalog/CatalogPage.tsx`.
 5. Add component tests alongside the implementation.
 
 The catalog uses Inter throughout. Component examples are rendered from their field configuration, and validation is shared through `src/utils/validation.ts`.

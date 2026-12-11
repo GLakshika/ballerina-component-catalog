@@ -3,6 +3,7 @@ import type { ComponentMetadata } from "../types/ComponentMetadata";
 export const stringFieldMetadata: ComponentMetadata = {
   name: "StringField",
   ballerinaType: "string",
+  category: "Field",
   description: "Text input component representing Ballerina string type.",
   props: {
     field: {
@@ -27,6 +28,7 @@ export const stringFieldMetadata: ComponentMetadata = {
 export const integerFieldMetadata: ComponentMetadata = {
   name: "IntegerField",
   ballerinaType: "int",
+  category: "Field",
   description: "Numeric input component representing 64-bit signed integer in Ballerina.",
   props: {
     field: {
@@ -51,6 +53,7 @@ export const integerFieldMetadata: ComponentMetadata = {
 export const floatFieldMetadata: ComponentMetadata = {
   name: "FloatField",
   ballerinaType: "float",
+  category: "Field",
   description: "Floating-point input component representing IEEE 754 64-bit float in Ballerina.",
   props: {
     field: {
@@ -75,6 +78,7 @@ export const floatFieldMetadata: ComponentMetadata = {
 export const decimalFieldMetadata: ComponentMetadata = {
   name: "DecimalField",
   ballerinaType: "decimal",
+  category: "Field",
   description: "Arbitrary precision decimal input component. Value is maintained as a string to avoid IEEE 754 precision loss.",
   props: {
     field: {
@@ -99,6 +103,7 @@ export const decimalFieldMetadata: ComponentMetadata = {
 export const byteFieldMetadata: ComponentMetadata = {
   name: "ByteField",
   ballerinaType: "byte",
+  category: "Field",
   description: "Numeric input restricted strictly to 0-255 representing Ballerina byte.",
   props: {
     field: {
@@ -123,6 +128,7 @@ export const byteFieldMetadata: ComponentMetadata = {
 export const booleanFieldMetadata: ComponentMetadata = {
   name: "BooleanField",
   ballerinaType: "boolean",
+  category: "Field",
   description: "Checkbox component representing Ballerina boolean type.",
   props: {
     field: {
@@ -147,6 +153,7 @@ export const booleanFieldMetadata: ComponentMetadata = {
 export const enumFieldMetadata: ComponentMetadata = {
   name: "EnumField",
   ballerinaType: "enum",
+  category: "Field",
   description: "Dropdown selector representing Ballerina enum or finite string types.",
   props: {
     field: {
@@ -168,6 +175,67 @@ export const enumFieldMetadata: ComponentMetadata = {
   supportedConstraints: ["required"],
 };
 
+export const ifControlMetadata: ComponentMetadata = {
+  name: "If",
+  ballerinaType: "if",
+  category: "Control Flow",
+  description: "Runs a block when its Boolean condition is true, with optional else-if and else branches.",
+  props: {
+    condition: { type: "boolean expression", required: true, description: "Condition evaluated before entering the block." },
+    thenBody: { type: "statement[]", required: true, description: "Statements to run when the condition is true." },
+    elseBody: { type: "statement[]", required: false, description: "Optional fallback statements." },
+  },
+  supportedConstraints: [],
+};
+
+export const matchControlMetadata: ComponentMetadata = {
+  name: "Match",
+  ballerinaType: "match",
+  category: "Control Flow",
+  description: "Selects the first matching pattern branch for a value.",
+  props: {
+    expression: { type: "anydata expression", required: true, description: "Value to match against the listed patterns." },
+    cases: { type: "string", required: true, description: "Ballerina match arms and their corresponding statement blocks." },
+  },
+  supportedConstraints: [],
+};
+
+export const whileControlMetadata: ComponentMetadata = {
+  name: "While",
+  ballerinaType: "while",
+  category: "Control Flow",
+  description: "Repeats a block while its Boolean condition remains true.",
+  props: {
+    condition: { type: "boolean expression", required: true, description: "Re-evaluated before each iteration." },
+    body: { type: "statement[]", required: true, description: "Statements to run on each iteration." },
+  },
+  supportedConstraints: [],
+};
+
+export const foreachControlMetadata: ComponentMetadata = {
+  name: "Foreach",
+  ballerinaType: "foreach",
+  category: "Control Flow",
+  description: "Runs a block once for each item in an iterable value.",
+  props: {
+    item: { type: "typed binding pattern", required: true, description: "Variable or pattern bound to each item." },
+    collection: { type: "iterable expression", required: true, description: "Collection of values to iterate over." },
+    body: { type: "statement[]", required: true, description: "Statements to run for each item." },
+  },
+  supportedConstraints: [],
+};
+
+export const returnControlMetadata: ComponentMetadata = {
+  name: "Return",
+  ballerinaType: "return",
+  category: "Control Flow",
+  description: "Ends the current function or resource and optionally returns a value.",
+  props: {
+    value: { type: "expression", required: false, description: "Optional value matching the function's return type." },
+  },
+  supportedConstraints: [],
+};
+
 export const allComponentMetadata: Record<string, ComponentMetadata> = {
   string: stringFieldMetadata,
   int: integerFieldMetadata,
@@ -176,4 +244,9 @@ export const allComponentMetadata: Record<string, ComponentMetadata> = {
   byte: byteFieldMetadata,
   boolean: booleanFieldMetadata,
   enum: enumFieldMetadata,
+  if: ifControlMetadata,
+  match: matchControlMetadata,
+  while: whileControlMetadata,
+  foreach: foreachControlMetadata,
+  return: returnControlMetadata,
 };
