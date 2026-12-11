@@ -1,7 +1,7 @@
 import type { ComponentMetadata } from "../types/ComponentMetadata";
 
 export const stringFieldMetadata: ComponentMetadata = {
-  name: "StringField",
+  name: "String",
   ballerinaType: "string",
   category: "Field",
   description: "Text input component representing Ballerina string type.",
@@ -26,7 +26,7 @@ export const stringFieldMetadata: ComponentMetadata = {
 };
 
 export const integerFieldMetadata: ComponentMetadata = {
-  name: "IntegerField",
+  name: "Integer",
   ballerinaType: "int",
   category: "Field",
   description: "Numeric input component representing 64-bit signed integer in Ballerina.",
@@ -51,7 +51,7 @@ export const integerFieldMetadata: ComponentMetadata = {
 };
 
 export const floatFieldMetadata: ComponentMetadata = {
-  name: "FloatField",
+  name: "Float",
   ballerinaType: "float",
   category: "Field",
   description: "Floating-point input component representing IEEE 754 64-bit float in Ballerina.",
@@ -76,7 +76,7 @@ export const floatFieldMetadata: ComponentMetadata = {
 };
 
 export const decimalFieldMetadata: ComponentMetadata = {
-  name: "DecimalField",
+  name: "Decimal",
   ballerinaType: "decimal",
   category: "Field",
   description: "Arbitrary precision decimal input component. Value is maintained as a string to avoid IEEE 754 precision loss.",
@@ -101,7 +101,7 @@ export const decimalFieldMetadata: ComponentMetadata = {
 };
 
 export const byteFieldMetadata: ComponentMetadata = {
-  name: "ByteField",
+  name: "Byte",
   ballerinaType: "byte",
   category: "Field",
   description: "Numeric input restricted strictly to 0-255 representing Ballerina byte.",
@@ -126,7 +126,7 @@ export const byteFieldMetadata: ComponentMetadata = {
 };
 
 export const booleanFieldMetadata: ComponentMetadata = {
-  name: "BooleanField",
+  name: "Boolean",
   ballerinaType: "boolean",
   category: "Field",
   description: "Checkbox component representing Ballerina boolean type.",
@@ -151,7 +151,7 @@ export const booleanFieldMetadata: ComponentMetadata = {
 };
 
 export const enumFieldMetadata: ComponentMetadata = {
-  name: "EnumField",
+  name: "Enum",
   ballerinaType: "enum",
   category: "Field",
   description: "Dropdown selector representing Ballerina enum or finite string types.",
