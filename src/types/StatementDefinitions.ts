@@ -11,6 +11,22 @@ export interface UpdateVariableDefinition {
   expression: string;
 }
 
+export interface CallFunctionDefinition {
+  kind: "call-function";
+  functionName: string;
+  arguments: string;
+  resultVariable: string;
+}
+
+export interface MapDataDefinition {
+  kind: "map-data";
+  mapper: string;
+  source: string;
+  resultVariable: string;
+}
+
 export type StatementDefinition =
   | DeclareVariableDefinition
-  | UpdateVariableDefinition;
+  | UpdateVariableDefinition
+  | CallFunctionDefinition
+  | MapDataDefinition;

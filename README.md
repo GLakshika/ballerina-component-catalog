@@ -24,6 +24,24 @@ A React and TypeScript catalog of Ballerina Integrator components. Browse field 
 
 - `Declare Variable` — declare a typed variable, with an optional initializer.
 - `Update Variable` — assign a new expression value to a variable in scope.
+- `Call Function` — invoke a project, imported, or standard library function.
+- `Map Data` — invoke a project data mapper to transform a value.
+
+### Statement examples
+
+Call a function without binding its result:
+
+```ballerina
+log:printInfo("Integration started");
+```
+
+Call a data mapper and bind the transformed value:
+
+```ballerina
+var mappedOrder = transformOrder(order);
+```
+
+In the catalog, select either statement to edit its function or mapper, arguments or input, and optional result variable. The Ballerina preview updates as you change the configuration.
 
 ## Development
 
@@ -36,7 +54,7 @@ Build the production bundle with `npm run build`. Run the component tests with `
 
 ## Component implementations
 
-Each field input has its own controlled component in `src/components/` (for example, `StringField.tsx`). Control-flow nodes have separate implementations: `IfComponent.tsx`, `MatchComponent.tsx`, `WhileComponent.tsx`, `ForeachComponent.tsx`, and `ReturnComponent.tsx`. Statement nodes have separate implementations: `DeclareVariableComponent.tsx` and `UpdateVariableComponent.tsx`. Configure these nodes in the catalog to edit their expressions and statements and see the generated Ballerina snippet update live.
+Each field input has its own controlled component in `src/components/` (for example, `StringField.tsx`). Control-flow nodes have separate implementations: `IfComponent.tsx`, `MatchComponent.tsx`, `WhileComponent.tsx`, `ForeachComponent.tsx`, and `ReturnComponent.tsx`. Statement nodes have separate implementations: `DeclareVariableComponent.tsx`, `UpdateVariableComponent.tsx`, `CallFunctionComponent.tsx`, and `MapDataComponent.tsx`. Configure these nodes in the catalog to edit their expressions and statements and see the generated Ballerina snippet update live.
 
 ## Adding a component
 

@@ -24,6 +24,8 @@ const COMPONENT_ICONS: Record<string, string> = {
   return: "↵",
   "declare variable": "VAR",
   "update variable": "=",
+  "call function": "ƒ",
+  "map data": "fx",
 };
 
 const EXAMPLE_FIELDS: Record<string, FieldDefinition> = {
@@ -76,6 +78,18 @@ const STATEMENT_EXAMPLES: Record<string, StatementDefinition> = {
     kind: "update-variable",
     variable: "retryCount",
     expression: "retryCount + 1",
+  },
+  "call function": {
+    kind: "call-function",
+    functionName: "log:printInfo",
+    arguments: '"Integration started"',
+    resultVariable: "",
+  },
+  "map data": {
+    kind: "map-data",
+    mapper: "transformOrder",
+    source: "order",
+    resultVariable: "mappedOrder",
   },
 };
 

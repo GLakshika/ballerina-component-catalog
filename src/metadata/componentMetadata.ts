@@ -261,6 +261,32 @@ export const updateVariableMetadata: ComponentMetadata = {
   supportedConstraints: [],
 };
 
+export const callFunctionMetadata: ComponentMetadata = {
+  name: "Call Function",
+  ballerinaType: "call function",
+  category: "Statement",
+  description: "Calls a function defined in the project, an imported library, or the Ballerina standard library.",
+  props: {
+    functionName: { type: "function reference", required: true, description: "Function to invoke." },
+    arguments: { type: "expression[]", required: false, description: "Arguments passed to the function." },
+    resultVariable: { type: "identifier", required: false, description: "Optional variable name for the returned value." },
+  },
+  supportedConstraints: [],
+};
+
+export const mapDataMetadata: ComponentMetadata = {
+  name: "Map Data",
+  ballerinaType: "map data",
+  category: "Statement",
+  description: "Invokes a project data mapper to transform an input value into its target type.",
+  props: {
+    mapper: { type: "data mapper", required: true, description: "Mapper function to invoke." },
+    source: { type: "expression", required: true, description: "Input value passed to the mapper." },
+    resultVariable: { type: "identifier", required: false, description: "Optional variable name for the mapped value." },
+  },
+  supportedConstraints: [],
+};
+
 export const allComponentMetadata: Record<string, ComponentMetadata> = {
   string: stringFieldMetadata,
   int: integerFieldMetadata,
@@ -276,4 +302,6 @@ export const allComponentMetadata: Record<string, ComponentMetadata> = {
   return: returnControlMetadata,
   "declare variable": declareVariableMetadata,
   "update variable": updateVariableMetadata,
+  "call function": callFunctionMetadata,
+  "map data": mapDataMetadata,
 };
