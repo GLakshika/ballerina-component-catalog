@@ -3,8 +3,10 @@ import type { ComponentMetadata } from "../types/ComponentMetadata";
 import { allComponentMetadata } from "../metadata/componentMetadata";
 import type { FieldDefinition } from "../types/FieldDefinitions";
 import type { ControlDefinition } from "../types/ControlDefinitions";
+import type { StatementDefinition } from "../types/StatementDefinitions";
 import { renderField } from "../catalog/componentRegistry";
 import { renderControlComponent } from "../catalog/controlComponentRegistry";
+import { renderStatementComponent } from "../catalog/statementComponentRegistry";
 import "./CatalogPage.css";
 
 const COMPONENT_ICONS: Record<string, string> = {
@@ -20,6 +22,8 @@ const COMPONENT_ICONS: Record<string, string> = {
   while: "↻",
   foreach: "∀",
   return: "↵",
+  "declare variable": "VAR",
+  "update variable": "=",
 };
 
 const EXAMPLE_FIELDS: Record<string, FieldDefinition> = {
@@ -61,7 +65,21 @@ const CONTROL_EXAMPLES: Record<string, ControlDefinition> = {
   },
 };
 
-type Category = "All" | "Field Components" | "Strings" | "Numbers" | "Booleans" | "Enums" | "Control Flow";
+const STATEMENT_EXAMPLES: Record<string, StatementDefinition> = {
+  "declare variable": {
+    kind: "declare-variable",
+    name: "retryCount",
+    type: "int",
+    expression: "0",
+  },
+  "update variable": {
+    kind: "update-variable",
+    variable: "retryCount",
+    expression: "retryCount + 1",
+  },
+};
+
+type Category = "All" | "Field Components" | "Strings" | "Numbers" | "Booleans" | "Enums" | "Control Flow" | "Statements";
 
 const CATEGORIES: { label: string; category: Category }[] = [
   { label: "All", category: "All" },
@@ -71,10 +89,12 @@ const CATEGORIES: { label: string; category: Category }[] = [
   { label: "Booleans", category: "Booleans" },
   { label: "Enums", category: "Enums" },
   { label: "Control Flow", category: "Control Flow" },
+  { label: "Statements", category: "Statements" },
 ];
 
 function getCategoryForMetadata(meta: ComponentMetadata): Category {
   if (meta.category === "Control Flow") return "Control Flow";
+  if (meta.category === "Statement") return "Statements";
   if (meta.category === "Field") {
     if (meta.ballerinaType === "string") return "Strings";
     if (["int", "float", "decimal", "byte"].includes(meta.ballerinaType)) return "Numbers";
@@ -89,6 +109,7 @@ function CatalogPage() {
   const [selectedMetadata, setSelectedMetadata] = useState<ComponentMetadata | null>(null);
   const [exampleValues, setExampleValues] = useState<Record<string, string | number | boolean>>({});
   const [controlValues, setControlValues] = useState<Record<string, ControlDefinition>>(CONTROL_EXAMPLES);
+  const [statementValues, setStatementValues] = useState<Record<string, StatementDefinition>>(STATEMENT_EXAMPLES);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<Category>("All");
 
@@ -112,6 +133,10 @@ function CatalogPage() {
     setControlValues((previous) => ({ ...previous, [type]: value }));
   }, []);
 
+  const handleStatementChange = useCallback((type: string, value: StatementDefinition) => {
+    setStatementValues((previous) => ({ ...previous, [type]: value }));
+  }, []);
+
   const allMetadataList = useMemo(() => Object.values(allComponentMetadata), []);
 
   const categoryCounts = useMemo(() => {
@@ -123,6 +148,7 @@ function CatalogPage() {
       Booleans: 0,
       Enums: 0,
       "Control Flow": 0,
+      Statements: 0,
     };
     allMetadataList.forEach((meta) => {
       const matchesSearch =
@@ -165,6 +191,9 @@ function CatalogPage() {
   const controlValue = metadata?.category === "Control Flow"
     ? controlValues[metadata.ballerinaType]
     : null;
+  const statementValue = metadata?.category === "Statement"
+    ? statementValues[metadata.ballerinaType]
+    : null;
   const exampleValue = metadata && exampleField
     ? exampleValues[metadata.ballerinaType] ?? exampleField.defaultValue ?? ""
     : "";
@@ -182,8 +211,8 @@ function CatalogPage() {
       <div className="catalog-header">
         <h1>Catalog</h1>
         <p>
-          Browse Ballerina field components by data type and control flow components
-          for building integration logic.
+          Browse Ballerina field components by data type, control flow components,
+          and statements for building integration logic.
         </p>
       </div>
 
@@ -296,12 +325,17 @@ function CatalogPage() {
             </div>
           </div>
 
-          {(controlValue || exampleField) && <div className="detail-section example-section">
+          {(controlValue || statementValue || exampleField) && <div className="detail-section example-section">
             <h4>Example</h4>
             {controlValue ? (
               renderControlComponent(
                 controlValue,
                 (value) => handleControlChange(metadata.ballerinaType, value)
+              )
+            ) : statementValue ? (
+              renderStatementComponent(
+                statementValue,
+                (value) => handleStatementChange(metadata.ballerinaType, value)
               )
             ) : exampleField ? (
               <div className="example-content">

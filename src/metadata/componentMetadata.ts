@@ -236,6 +236,31 @@ export const returnControlMetadata: ComponentMetadata = {
   supportedConstraints: [],
 };
 
+export const declareVariableMetadata: ComponentMetadata = {
+  name: "Declare Variable",
+  ballerinaType: "declare variable",
+  category: "Statement",
+  description: "Declares a typed variable in the current flow scope, optionally with an initial value.",
+  props: {
+    name: { type: "identifier", required: true, description: "Name of the variable to declare." },
+    type: { type: "type", required: true, description: "Ballerina type of the variable." },
+    expression: { type: "expression", required: false, description: "Optional expression used to initialize the variable." },
+  },
+  supportedConstraints: [],
+};
+
+export const updateVariableMetadata: ComponentMetadata = {
+  name: "Update Variable",
+  ballerinaType: "update variable",
+  category: "Statement",
+  description: "Assigns a new expression value to a variable that is already in scope.",
+  props: {
+    variable: { type: "identifier", required: true, description: "Name of the variable to update." },
+    expression: { type: "expression", required: true, description: "New value assigned to the variable." },
+  },
+  supportedConstraints: [],
+};
+
 export const allComponentMetadata: Record<string, ComponentMetadata> = {
   string: stringFieldMetadata,
   int: integerFieldMetadata,
@@ -249,4 +274,6 @@ export const allComponentMetadata: Record<string, ComponentMetadata> = {
   while: whileControlMetadata,
   foreach: foreachControlMetadata,
   return: returnControlMetadata,
+  "declare variable": declareVariableMetadata,
+  "update variable": updateVariableMetadata,
 };

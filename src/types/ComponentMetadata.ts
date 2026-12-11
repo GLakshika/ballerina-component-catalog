@@ -8,7 +8,7 @@ export interface PropMetadata {
 export interface ComponentMetadata {
   name: string;
   ballerinaType: string;
-  category: "Field" | "Control Flow";
+  category: "Field" | "Control Flow" | "Statement";
   description: string;
   documentationUrl?: string;
   props: Record<string, PropMetadata>;
