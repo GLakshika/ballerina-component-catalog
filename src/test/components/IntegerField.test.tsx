@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import IntegerField from "./IntegerField";
+import IntegerField from "../../components/IntegerField";
 
 describe("IntegerField", () => {
   it("renders a number input", () => {

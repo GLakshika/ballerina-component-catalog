@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import ByteField from "./ByteField";
+import ByteField from "../../components/ByteField";
 
 describe("ByteField", () => {
   it("renders a number input with the value", () => {

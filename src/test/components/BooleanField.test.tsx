@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import BooleanField from "./BooleanField";
+import BooleanField from "../../components/BooleanField";
 
 describe("BooleanField", () => {
   it("renders a checkbox", () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import EnumField from "./EnumField";
+import EnumField from "../../components/EnumField";
 
 describe("EnumField", () => {
   it("renders all available options", () => {

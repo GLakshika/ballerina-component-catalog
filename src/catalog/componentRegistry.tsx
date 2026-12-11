@@ -15,7 +15,7 @@ import type {
 } from "../types/FieldDefinitions";
 
 export const componentRegistry = {
-  string: StringField,
+  string: String,
   int: IntegerField,
   float: FloatField,
   decimal: DecimalField,

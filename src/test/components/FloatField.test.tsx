@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
-import FloatField from "./FloatField";
+import FloatField from "../../components/FloatField";
 
 describe("FloatField", () => {
   it("renders a number input with the value", () => {

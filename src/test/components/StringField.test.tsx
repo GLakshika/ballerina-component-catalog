@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 
-import StringField from "./StringField";
+import StringField from "../../components/StringField";
 
 describe("StringField", () => {
   it("renders a text input with the correct label", () => {
