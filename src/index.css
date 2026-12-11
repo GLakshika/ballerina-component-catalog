@@ -4,7 +4,7 @@
 :root {
   font-family: "Inter", sans-serif;
   color: #1b2739;
-  background: #edf1f6;
+  background: #f2fbfa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -35,7 +35,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #087c78;
   outline-offset: 2px;
 }
 
@@ -395,7 +395,7 @@ select:focus-visible {
 
 .field-wrapper input:focus,
 .field-wrapper select:focus {
-  border-color: #2563eb;
+  border-color: #087c78;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 

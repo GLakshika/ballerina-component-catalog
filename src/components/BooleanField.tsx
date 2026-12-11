@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { BooleanFieldDefinition } from "../types/FieldDefinitions";
 import { validateField } from "../utils/validation";
+import FieldError from "./FieldError";
 
 interface BooleanFieldProps {
   field: BooleanFieldDefinition;
@@ -30,17 +31,14 @@ export default function BooleanField({
           checked={value}
           required={field.required}
           aria-invalid={error ? "true" : undefined}
+          aria-describedby={error ? `${field.name}-error` : undefined}
           onChange={handleChange}
         />
 
         {" "}{field.label}
         {field.required && " *"}
       </label>
-      {error && (
-        <span style={{ color: "#b91c1c", fontSize: "13.5px", fontWeight: 600, marginTop: "4px", display: "block" }}>
-          {error}
-        </span>
-      )}
+      <FieldError id={`${field.name}-error`} message={error} />
     </div>
   );
 }

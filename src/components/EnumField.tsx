@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { EnumFieldDefinition } from "../types/FieldDefinitions";
 import { validateField } from "../utils/validation";
+import FieldError from "./FieldError";
 
 interface EnumFieldProps {
   field: EnumFieldDefinition;
@@ -33,6 +34,7 @@ export default function EnumField({
         value={value}
         required={field.required}
         aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${field.name}-error` : undefined}
         onChange={handleChange}
       >
         <option value="">Select {field.label}</option>
@@ -43,11 +45,7 @@ export default function EnumField({
           </option>
         ))}
       </select>
-      {error && (
-        <span style={{ color: "#b91c1c", fontSize: "13.5px", fontWeight: 600, marginTop: "4px", display: "block" }}>
-          {error}
-        </span>
-      )}
+      <FieldError id={`${field.name}-error`} message={error} />
     </div>
   );
 }

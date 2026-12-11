@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FloatFieldDefinition } from "../types/FieldDefinitions";
 import { validateField } from "../utils/validation";
+import FieldError from "./FieldError";
 
 interface FloatFieldProps {
   field: FloatFieldDefinition;
@@ -14,14 +15,20 @@ export default function FloatField({
   onChange,
 }: FloatFieldProps) {
   const [error, setError] = useState<string | undefined>(undefined);
+  const [draft, setDraft] = useState(String(value));
+
+  useEffect(() => setDraft(String(value)), [value]);
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     const inputValue = event.target.value;
 
     if (inputValue === "") {
+      setDraft("");
+      setError(field.required ? `${field.label} is required` : undefined);
       return;
     }
 
+    setDraft(inputValue);
     const numberValue = Number(inputValue);
 
     if (Number.isFinite(numberValue)) {
@@ -44,16 +51,13 @@ export default function FloatField({
         step="any"
         min={field.min}
         max={field.max}
-        value={value}
+        value={draft}
         required={field.required}
         aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${field.name}-error` : undefined}
         onChange={handleChange}
       />
-      {error && (
-        <span style={{ color: "#b91c1c", fontSize: "13.5px", fontWeight: 600, marginTop: "4px", display: "block" }}>
-          {error}
-        </span>
-      )}
+      <FieldError id={`${field.name}-error`} message={error} />
     </div>
   );
 }

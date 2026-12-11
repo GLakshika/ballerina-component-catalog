@@ -5,6 +5,33 @@ export interface ValidationResult {
   error?: string;
 }
 
+function compareDecimals(left: string, right: string): number {
+  const parse = (value: string) => {
+    const negative = value.startsWith("-");
+    const unsigned = negative ? value.slice(1) : value;
+    const [whole = "0", fraction = ""] = unsigned.split(".");
+    const normalizedWhole = whole.replace(/^0+/, "") || "0";
+    const normalizedFraction = fraction.replace(/0+$/, "");
+    return { negative, whole: normalizedWhole, fraction: normalizedFraction };
+  };
+
+  const a = parse(left);
+  const b = parse(right);
+  if (a.negative !== b.negative) return a.negative ? -1 : 1;
+
+  let magnitude = a.whole.length - b.whole.length;
+  if (magnitude === 0) {
+    magnitude = a.whole < b.whole ? -1 : a.whole > b.whole ? 1 : 0;
+  }
+  if (magnitude === 0) {
+    const width = Math.max(a.fraction.length, b.fraction.length);
+    const aFraction = a.fraction.padEnd(width, "0");
+    const bFraction = b.fraction.padEnd(width, "0");
+    magnitude = aFraction < bFraction ? -1 : aFraction > bFraction ? 1 : 0;
+  }
+  return a.negative ? -magnitude : magnitude;
+}
+
 export function validateField(
   field: FieldDefinition,
   value: FieldValue
@@ -78,11 +105,10 @@ export function validateField(
       if (typeof value !== "string" || !/^-?\d*\.?\d+$/.test(value)) {
         return { isValid: false, error: "Value must be a valid decimal" };
       }
-      // String comparisons for simple limits if needed, or numeric fallback for simple checks
-      if (field.min !== undefined && Number(value) < Number(field.min)) {
+      if (field.min !== undefined && compareDecimals(value, field.min) < 0) {
         return { isValid: false, error: `Must be at least ${field.min}` };
       }
-      if (field.max !== undefined && Number(value) > Number(field.max)) {
+      if (field.max !== undefined && compareDecimals(value, field.max) > 0) {
         return { isValid: false, error: `Must be at most ${field.max}` };
       }
       break;

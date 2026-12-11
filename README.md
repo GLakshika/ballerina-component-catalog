@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Ballerina Integrator Component Catalog
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and TypeScript catalog of reusable field components for Ballerina Integrator. Browse the component types, inspect their props and supported constraints, and try each component in the live example.
 
-Currently, two official plugins are available:
+## Components
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `string` — text input with required, length, and pattern constraints.
+- `int` — integer input with minimum and maximum constraints.
+- `float` — floating-point input with minimum and maximum constraints.
+- `decimal` — precision-preserving decimal input represented as a string.
+- `byte` — integer input restricted to 0–255.
+- `boolean` — checkbox input.
+- `enum` — select input for a finite set of string options.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Build the production bundle with `npm run build`. Run the component tests with `npm run test:run`.
+
+## Adding a component
+
+1. Define its field configuration in `src/types/FieldDefinitions.ts`.
+2. Implement the controlled field in `src/components/` and export it as a default component.
+3. Add its metadata in `src/metadata/componentMetadata.ts`.
+4. Register it in `src/catalog/componentRegistry.tsx` and add a sample field and icon in `src/catalog/CatalogPage.tsx`.
+5. Add component tests alongside the implementation.
+
+The catalog uses Inter throughout. Component examples are rendered from their field configuration, and validation is shared through `src/utils/validation.ts`.

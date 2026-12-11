@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { DecimalFieldDefinition } from "../types/FieldDefinitions";
 import { validateField } from "../utils/validation";
+import FieldError from "./FieldError";
 
 interface DecimalFieldProps {
   field: DecimalFieldDefinition;
@@ -19,6 +20,8 @@ export default function DecimalField({
     const inputValue = event.target.value;
 
     if (inputValue === "") {
+      onChange("");
+      setError(field.required ? `${field.label} is required` : undefined);
       return;
     }
 
@@ -43,13 +46,10 @@ export default function DecimalField({
         value={value}
         required={field.required}
         aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${field.name}-error` : undefined}
         onChange={handleChange}
       />
-      {error && (
-        <span style={{ color: "#b91c1c", fontSize: "13.5px", fontWeight: 600, marginTop: "4px", display: "block" }}>
-          {error}
-        </span>
-      )}
+      <FieldError id={`${field.name}-error`} message={error} />
     </div>
   );
 }

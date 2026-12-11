@@ -126,7 +126,7 @@ function CatalogPage() {
   return (
     <div className="catalog-page">
       <div className="catalog-header">
-        <h1>The catalog</h1>
+        <h1>Catalog</h1>
         <p>
           Discover reusable Ballerina UI components. Each component represents a
           Ballerina data type and can be configured for your integration.
@@ -136,6 +136,7 @@ function CatalogPage() {
       <div className="catalog-filter">
         <input
           type="text"
+          aria-label="Filter components"
           placeholder="Filter components..."
           className="filter-input"
           value={searchQuery}
@@ -147,6 +148,7 @@ function CatalogPage() {
               key={category}
               type="button"
               className={`filter-pill ${activeCategory === category ? "active" : ""}`}
+              aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
             >
               {label} {categoryCounts[category]}
@@ -164,29 +166,32 @@ function CatalogPage() {
           filteredMetadata.map((meta) => {
             const isSelected = selectedMetadata?.ballerinaType === meta.ballerinaType;
             return (
-              <div
+              <button
                 key={meta.ballerinaType}
+                type="button"
                 className={`catalog-card ${isSelected ? "selected" : ""}`}
                 onClick={() => handleCardClick(meta)}
+                aria-pressed={isSelected}
+                aria-controls={isSelected ? "component-details" : undefined}
               >
-                <div className="card-header">
+                <span className="card-header">
                   <span className="card-icon">
                     <span>{COMPONENT_ICONS[meta.ballerinaType]}</span>
                   </span>
-                  <h3>{meta.name}</h3>
-                </div>
-                <p className="card-description">{meta.description}</p>
+                  <span className="card-title">{meta.name}</span>
+                </span>
+                <span className="card-description">{meta.description}</span>
                 <span className="card-type">
                   {meta.ballerinaType}
                 </span>
-              </div>
+              </button>
             );
           })
         )}
       </div>
 
       {metadata && exampleField && (
-        <div className="catalog-detail">
+        <div className="catalog-detail" id="component-details" aria-live="polite">
           <div className="detail-header">
             <h2>{metadata.name}</h2>
             <span className="detail-type">
@@ -224,7 +229,7 @@ function CatalogPage() {
                         <span className="prop-badge required">REQUIRED</span>
                       )}
                       {!propMeta.required && (
-                        <span className="prop-badge static">STATIC</span>
+                        <span className="prop-badge optional">OPTIONAL</span>
                       )}
                     </span>
                     <span className="prop-type">{propMeta.type}</span>
