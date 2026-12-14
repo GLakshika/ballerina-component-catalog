@@ -1,6 +1,6 @@
 # Ballerina Integrator Component Catalog
 
-A React and TypeScript catalog of Ballerina Integrator components. Browse field components by Ballerina data type, inspect their props and constraints, try the live field examples, and review Ballerina examples for control flow components.
+A React and TypeScript catalog of Ballerina Integrator components. Start by choosing Field, Control Flow, or Statements, then browse that category's components. Inspect configuration and constraints, try live field examples, and edit Ballerina statement and control-flow examples.
 
 ## Components
 

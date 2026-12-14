@@ -93,31 +93,33 @@ const STATEMENT_EXAMPLES: Record<string, StatementDefinition> = {
   },
 };
 
-type Category = "All" | "Field Components" | "Strings" | "Numbers" | "Booleans" | "Enums" | "Control Flow" | "Statements";
+type ComponentCategory = ComponentMetadata["category"];
 
-const CATEGORIES: { label: string; category: Category }[] = [
-  { label: "All", category: "All" },
-  { label: "Field Components", category: "Field Components" },
-  { label: "Strings", category: "Strings" },
-  { label: "Numbers", category: "Numbers" },
-  { label: "Booleans", category: "Booleans" },
-  { label: "Enums", category: "Enums" },
-  { label: "Control Flow", category: "Control Flow" },
-  { label: "Statements", category: "Statements" },
+const CATEGORY_CARDS: {
+  category: ComponentCategory;
+  title: string;
+  description: string;
+  icon: string;
+}[] = [
+  {
+    category: "Field",
+    title: "Field",
+    description: "Inputs for Ballerina data types, with validation and live examples.",
+    icon: "T",
+  },
+  {
+    category: "Control Flow",
+    title: "Control Flow",
+    description: "Branching, loops, and return nodes for integration logic.",
+    icon: "↻",
+  },
+  {
+    category: "Statement",
+    title: "Statements",
+    description: "Variables, function calls, and data mapping operations.",
+    icon: "ƒ",
+  },
 ];
-
-function getCategoryForMetadata(meta: ComponentMetadata): Category {
-  if (meta.category === "Control Flow") return "Control Flow";
-  if (meta.category === "Statement") return "Statements";
-  if (meta.category === "Field") {
-    if (meta.ballerinaType === "string") return "Strings";
-    if (["int", "float", "decimal", "byte"].includes(meta.ballerinaType)) return "Numbers";
-    if (meta.ballerinaType === "boolean") return "Booleans";
-    if (meta.ballerinaType === "enum") return "Enums";
-    return "Field Components";
-  }
-  return "Field Components";
-}
 
 function CatalogPage() {
   const [selectedMetadata, setSelectedMetadata] = useState<ComponentMetadata | null>(null);
@@ -125,7 +127,7 @@ function CatalogPage() {
   const [controlValues, setControlValues] = useState<Record<string, ControlDefinition>>(CONTROL_EXAMPLES);
   const [statementValues, setStatementValues] = useState<Record<string, StatementDefinition>>(STATEMENT_EXAMPLES);
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
+  const [selectedCategory, setSelectedCategory] = useState<ComponentCategory | null>(null);
 
   const handleCardClick = useCallback((metadata: ComponentMetadata) => {
     setSelectedMetadata((prev) =>
@@ -153,34 +155,6 @@ function CatalogPage() {
 
   const allMetadataList = useMemo(() => Object.values(allComponentMetadata), []);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<Category, number> = {
-      All: 0,
-      "Field Components": 0,
-      Strings: 0,
-      Numbers: 0,
-      Booleans: 0,
-      Enums: 0,
-      "Control Flow": 0,
-      Statements: 0,
-    };
-    allMetadataList.forEach((meta) => {
-      const matchesSearch =
-        searchQuery === "" ||
-        meta.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        meta.ballerinaType.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        meta.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        meta.category.toLowerCase().includes(searchQuery.toLowerCase());
-
-      if (matchesSearch) {
-        counts.All += 1;
-        counts[getCategoryForMetadata(meta)] += 1;
-        if (meta.category === "Field") counts["Field Components"] += 1;
-      }
-    });
-    return counts;
-  }, [allMetadataList, searchQuery]);
-
   const filteredMetadata = useMemo(() => {
     return allMetadataList.filter((meta) => {
       const matchesSearch =
@@ -189,16 +163,9 @@ function CatalogPage() {
         meta.ballerinaType.toLowerCase().includes(searchQuery.toLowerCase()) ||
         meta.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         meta.category.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const cat = getCategoryForMetadata(meta);
-      const matchesCategory =
-        activeCategory === "All" ||
-        cat === activeCategory ||
-        (activeCategory === "Field Components" && meta.category === "Field");
-
-      return matchesSearch && matchesCategory;
+      return meta.category === selectedCategory && matchesSearch;
     });
-  }, [allMetadataList, searchQuery, activeCategory]);
+  }, [allMetadataList, searchQuery, selectedCategory]);
 
   const metadata = selectedMetadata;
   const exampleField = metadata ? EXAMPLE_FIELDS[metadata.ballerinaType] : null;
@@ -225,69 +192,98 @@ function CatalogPage() {
       <div className="catalog-header">
         <h1>Catalog</h1>
         <p>
-          Browse Ballerina field components by data type, control flow components,
-          and statements for building integration logic.
+          Browse Ballerina Integrator components by type. Choose a category to see
+          the components available in it.
         </p>
       </div>
 
-      <div className="catalog-filter">
-        <input
-          type="text"
-          aria-label="Filter components"
-          placeholder="Filter components..."
-          className="filter-input"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        <div className="filter-pills">
-          {CATEGORIES.map(({ label, category }) => (
-            <button
-              key={category}
-              type="button"
-              className={`filter-pill ${activeCategory === category ? "active" : ""}`}
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-            >
-              {label} {categoryCounts[category]}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="catalog-grid">
-        {filteredMetadata.length === 0 ? (
-          <div className="no-results">
-            <p>No components match your search filter.</p>
-          </div>
-        ) : (
-          filteredMetadata.map((meta) => {
-            const isSelected = selectedMetadata?.ballerinaType === meta.ballerinaType;
+      {!selectedCategory ? (
+        <div className="category-grid">
+          {CATEGORY_CARDS.map(({ category, title, description, icon }) => {
+            const componentCount = allMetadataList.filter((meta) => meta.category === category).length;
             return (
               <button
-                key={meta.ballerinaType}
+                key={category}
                 type="button"
-                className={`catalog-card ${isSelected ? "selected" : ""}`}
-                onClick={() => handleCardClick(meta)}
-                aria-pressed={isSelected}
-                aria-controls={isSelected ? "component-details" : undefined}
+                className="category-card"
+                onClick={() => {
+                  setSelectedCategory(category);
+                  setSelectedMetadata(null);
+                  setSearchQuery("");
+                }}
               >
-                <span className="card-header">
-                  <span className="card-icon">
-                    <span>{COMPONENT_ICONS[meta.ballerinaType]}</span>
-                  </span>
-                  <span className="card-title">{meta.name}</span>
-                </span>
-                <span className="card-description">{meta.description}</span>
-                <span className="card-type">
-                  {meta.category === "Field" ? meta.ballerinaType : meta.category}
-                </span>
+                <span className="category-card-icon" aria-hidden="true">{icon}</span>
+                <span className="category-card-title">{title}</span>
+                <span className="category-card-description">{description}</span>
+                <span className="category-card-count">{componentCount} components</span>
               </button>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      ) : (
+        <>
+          <div className="component-list-header">
+            <button
+              type="button"
+              className="back-to-categories"
+              onClick={() => {
+                setSelectedCategory(null);
+                setSelectedMetadata(null);
+                setSearchQuery("");
+              }}
+            >
+              ← All categories
+            </button>
+            <div className="component-list-title">
+              <h2>{CATEGORY_CARDS.find((item) => item.category === selectedCategory)?.title}</h2>
+              <span>{filteredMetadata.length} components</span>
+            </div>
+            <input
+              type="text"
+              aria-label={`Filter ${selectedCategory} components`}
+              placeholder={`Filter ${selectedCategory.toLowerCase()} components...`}
+              className="filter-input"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+          </div>
 
-      {metadata && (
+          <div className="catalog-grid">
+            {filteredMetadata.length === 0 ? (
+              <div className="no-results">
+                <p>No components match your search filter.</p>
+              </div>
+            ) : (
+              filteredMetadata.map((meta) => {
+                const isSelected = selectedMetadata?.ballerinaType === meta.ballerinaType;
+                return (
+                  <button
+                    key={meta.ballerinaType}
+                    type="button"
+                    className={`catalog-card ${isSelected ? "selected" : ""}`}
+                    onClick={() => handleCardClick(meta)}
+                    aria-pressed={isSelected}
+                    aria-controls={isSelected ? "component-details" : undefined}
+                  >
+                    <span className="card-header">
+                      <span className="card-icon">
+                        <span>{COMPONENT_ICONS[meta.ballerinaType]}</span>
+                      </span>
+                      <span className="card-title">{meta.name}</span>
+                    </span>
+                    <span className="card-description">{meta.description}</span>
+                    <span className="card-type">
+                      {meta.category === "Field" ? meta.ballerinaType : meta.category}
+                    </span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </>
+      )}
+
+      {selectedCategory && metadata && (
         <div className="catalog-detail" id="component-details" aria-live="polite">
           <div className="detail-header">
             <h2>{metadata.name}</h2>
